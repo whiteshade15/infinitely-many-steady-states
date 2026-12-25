@@ -1,6 +1,6 @@
 # Weakly reversible networks of degree 3 and 2 with infinitely many positive steady states
 
-whiteshade15. 25 December 2026. Preprint, not peer reviewed. The search, the programs and this text were produced with Claude, an AI system by Anthropic, under my direction.
+Cyrus White (whiteshade15). 25 December 2026. Preprint, not peer reviewed. The search, the programs and this text were produced with Claude, an AI system by Anthropic, under my direction.
 
 ## Result
 
