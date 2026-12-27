@@ -9,7 +9,7 @@ Two explicit weakly reversible mass-action networks, each with a full ellipse of
 
 The note also gives two variants of Example B: one with 23 reactions and larger integer rate constants, and one with 21 reactions and real rate constants. For the last one only existence is proved, by interval arithmetic, and it is the most fragile result here. A third variant has only 12 complexes (26 reactions, integer rate constants).
 
-The note also gives a lower bound on the number of complexes for an ellipse at degree 2 with 5 species: at least 9. **This bound is conditional.** It assumes a condition (H) on the position of the ellipse, which our 5-species networks with integer rate constants satisfy but which is not proved in general.
+The note also gives a lower bound: at degree 2 with 5 species and a stoichiometric subspace of dimension 5, a weakly reversible network with an ellipse of positive steady states has at least 9 complexes. An earlier version stated this bound under an extra condition (H). See "Changes" below.
 
 In both examples, the right-hand side has no common polynomial factor. If correct, this answers two questions left open by B. Boros, G. Craciun and P. Y. Yu ([arXiv:1912.10302](https://arxiv.org/abs/1912.10302)), whose published example has degree 4.
 
@@ -27,7 +27,7 @@ The case of 4 species at degree 2 without a conservation law remains **open**. P
 
 - `note.pdf`, `note.md`: the note.
 - `appendix.pdf`, `appendix.md`: the appendix on small numbers of species.
-- `size-bound.pdf`, `size-bound.md`: proof of the conditional lower bound.
+- `size-bound.pdf`, `size-bound.md`: proof of the lower bound.
 - `degree3.json`, `degree2.json`, `degree2-23.json`, `degree2-12c.json`: the exact networks. `[a, b, "k"]` is the reaction from complex a to complex b with rate constant k. `curve` is the ellipse c + u cos θ + v sin θ.
 - `degree2-21.json`: the 21-reaction variant, with approximate numbers (error below 1e-24).
 - `verify1.py`: exact check with the Python standard library.
@@ -41,6 +41,8 @@ Run `python3 verify1.py degree2.json`, and the same for `degree3.json`, `degree2
 Example B was replaced by a network with fewer reactions and much smaller rate constants. The first version stays in the history of this repository. The variants, `verify3.py` and reference [6] of the note were added. The appendix is unchanged. Its remark about Example B (a pentagon, five positive v_i) was checked again for the new network.
 
 A later revision on the same day added the 12-complex variant and the conditional lower bound (`degree2-12c.json`, `size-bound.md`, `size-bound.pdf`). The other networks did not change.
+
+A third revision corrects the lower bound. Condition (H) of the previous version, taken literally, fails for some networks. A slightly weaker condition is now proved to hold always, and the bound of 9 complexes no longer needs an assumption (`note.md`, `size-bound.md` and their PDF files). The networks and the programs did not change.
 
 ## Limits
 

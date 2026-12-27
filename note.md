@@ -110,15 +110,11 @@ Boros, Craciun and Yu [1] also ask for the smallest number of vertices (complexe
 
 *Proof.* Write the right-hand side as Y A Ψ(x), where A is the m × m matrix of the rate constants and Y the matrix of the complexes. For a weakly reversible network with ℓ linkage classes, A has rank m − ℓ. Its image lies in the span of the differences e(y′) − e(y) over the reactions, which also has dimension m − ℓ, so the two are equal. The image of YA is therefore the whole stoichiometric subspace, and its kernel has dimension m − s. This kernel contains every Ψ(x) with x in E. ∎
 
-**A conditional lower bound.** Take a weakly reversible network with 5 species, degree 2, s = 5, and an ellipse of positive steady states. Suppose in addition:
+**A lower bound.** *Let a weakly reversible network of degree at most 2 with 5 species and s = 5 have an ellipse of positive steady states. Then it has at least 9 complexes, hence at least 9 reactions. It has at least 10 complexes, except perhaps for some special ellipses.* The proof is in `size-bound.pdf`, together with the conditions, necessary but not sufficient, that define these special ellipses. It uses two tools of the appendix.
 
-(H) the plane of the ellipse cuts the positive orthant in a bounded pentagon whose five sides lie on x1 = 0, …, x5 = 0, and on this plane the right-hand side is q·v, where q is the equation of the ellipse, positive outside, and the five numbers v_i are positive.
+So in this setting the minimal number of complexes is between 9 and 12. Random searches found no network with 11 complexes. This proves nothing about 9, 10 or 11.
 
-*Then the network has at least 9 complexes, hence at least 9 reactions. It has at least 10 complexes, except perhaps for some special pentagons.* The proof is in `size-bound.pdf`, together with the exact description of the special pentagons.
-
-**Condition (H) is an assumption.** It holds for Example B, for the 23-reaction variant and for the 12-complex variant. We have not proved that it holds for every ellipse with 5 species. Without it, only the general inequality is proved.
-
-So for such networks, under (H), the minimal number of complexes is between 9 and 12. Random searches found no network with 11 complexes. This proves nothing about 9, 10 or 11.
+**Correction.** The previous version, also of 27 December 2026, stated this bound under a condition (H) on the position of the ellipse, and said that (H) was not proved. Taken literally, (H) fails for some networks. A slightly weaker condition always holds, and it is enough for the bound. So the bound no longer needs an assumption. Details are in `size-bound.pdf`.
 
 ## Why a finite check is enough
 
@@ -141,7 +137,7 @@ Fix an ellipse in the positive orthant. The condition that the vector field vani
 - No independent expert has checked this.
 - I found no earlier example of degree 3 or 2, and none without a common factor. The search (25 December 2026) covered arXiv, the web, and the papers that cite [1] and [2] in OpenAlex and Semantic Scholar. Most of these were checked by title, excerpt or keyword, not read in full, so an earlier example may exist.
 - The searches tried only ellipses. They found nothing of degree 3 with 2 species (5,555 ellipses), and nothing of degree 2 with 3 species (about 13,400) or 4 species (about 10,000). The searches alone do not prove impossibility. The appendix treats these cases, and leaves open 4 species without a conservation law.
-- The lower bound of 9 complexes depends on condition (H), which is not proved. A short web search (27 December 2026) found no earlier bound of this kind, but one may exist. The general inequality has a short proof and may already be known.
+- The lower bound of 9 complexes covers only ellipses, with 5 species and s = 5. A short web search (27 December 2026) found no earlier bound of this kind, but one may exist. The general inequality has a short proof and may already be known.
 - The networks are mathematical examples. No chemical realisation is claimed, and they are not claimed to be minimal in reactions, complexes, species or size of the rate constants. No integer example with fewer than 23 reactions was found.
 
 ## References
