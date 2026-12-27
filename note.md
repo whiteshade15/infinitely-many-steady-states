@@ -13,7 +13,7 @@ The two examples below have degree 3 and 2, and neither has a common factor. If 
 
 **Example A (degree 3).** 3 species, 10 complexes, 20 reactions, integer rate constants from 4 to 504.
 
-**Example B (degree 2).** 5 species, 15 complexes, 24 reactions, integer rate constants from 80 to 124,741. It replaces the example of the first version, which had 25 reactions and rate constants up to 3,831,448,200. Two variants with 23 and 21 reactions are given after it.
+**Example B (degree 2).** 5 species, 15 complexes, 24 reactions, integer rate constants from 80 to 124,741. It replaces the example of the first version, which had 25 reactions and rate constants up to 3,831,448,200. Two variants with 23 and 21 reactions, and one with 12 complexes, are given after it.
 
 In both cases the network is weakly reversible with a single linkage class, and the stoichiometric subspace is the whole space. So the positive orthant is one compatibility class. It contains a full ellipse of positive steady states. The components of the vector field have no common polynomial factor, so the steady states do not come from the construction used in [1].
 
@@ -84,6 +84,42 @@ This proof depends on the correctness of the interval program `verify3.py`. A se
 
 The 21-reaction network has no common factor either, if the appendix is correct. The five components are linearly independent and have degree at most 2, so a common factor would have degree 1, say f_i = g l_i with independent affine functions l_i. If the hyperplane g = 0 meets the positive orthant, the steady states are not compact, against step (c) of the appendix. If not, the steady states in the orthant are common zeros of the l_i, so there is at most one, against the ellipse.
 
+## A variant with 12 complexes
+
+**12 complexes, 26 reactions, integer rate constants.** 5 species, one linkage class, deficiency 6. Example B has 15 complexes, and the example of the first version had 14. The rate constants go up to 108,549,452,508,008. The network is in `degree2-12c.json` and passes the same exact checks as Example B:
+
+| | | |
+|---|---|---|
+| 00002 → 01000 : 280,398,923,239 | 00002 → 01010 : 60,588,058,704 | 00010 → 00020 : 1,155,848,180,184 |
+| 00010 → 00101 : 34,969,094,160 | 00020 → 00101 : 95,370,256,800 | 00020 → 00200 : 434,775,256,860 |
+| 00101 → 00002 : 650,264,951,688 | 00101 → 00010 : 106,029,102,732 | 00200 → 00020 : 155,256,900,429 |
+| 00200 → 20000 : 99,132,337,866 | 01000 → 02000 : 108,549,452,508,008 | 01001 → 00002 : 1,470,255,487,832 |
+| 01001 → 10001 : 50,620,768,272 | 01010 → 00020 : 67,538,118,730,920 | 01010 → 00200 : 91,798,856,520 |
+| 01010 → 01000 : 67,991,612,402,736 | 02000 → 01000 : 39,341,928,869,492 | 02000 → 01001 : 21,723,225,160 |
+| 02000 → 10000 : 3,543,453,779,040 | 10000 → 20000 : 10,689,418,900,104 | 10001 → 00002 : 8,276,247,893,028 |
+| 10001 → 00101 : 14,428,749,960 | 10001 → 01000 : 87,060,506,028 | 10001 → 10000 : 9,689,794,837,512 |
+| 20000 → 00200 : 21,183,005,280 | 20000 → 02000 : 3,134,178,217,008 |   |
+
+Steady states: x1 = 1 − C/2 − S/3, x2 = 1 − C/3 − S/2, x3 = 1 + S/3, x4 = 1 + C/6 + S/3, x5 = 1 + C/3.
+
+## How many complexes are needed?
+
+Boros, Craciun and Yu [1] also ask for the smallest number of vertices (complexes) and of reactions. Here is a partial answer for ellipses at degree 2 with 5 species.
+
+**A general inequality.** Let a weakly reversible network have m complexes and a stoichiometric subspace of dimension s. Let E be any set of positive steady states, and w the dimension of the space spanned by the vectors Ψ(x), x in E, where Ψ(x) lists the monomials of the m complexes. Then m ≥ s + w.
+
+*Proof.* Write the right-hand side as Y A Ψ(x), where A is the m × m matrix of the rate constants and Y the matrix of the complexes. For a weakly reversible network with ℓ linkage classes, A has rank m − ℓ. Its image lies in the span of the differences e(y′) − e(y) over the reactions, which also has dimension m − ℓ, so the two are equal. The image of YA is therefore the whole stoichiometric subspace, and its kernel has dimension m − s. This kernel contains every Ψ(x) with x in E. ∎
+
+**A conditional lower bound.** Take a weakly reversible network with 5 species, degree 2, s = 5, and an ellipse of positive steady states. Suppose in addition:
+
+(H) the plane of the ellipse cuts the positive orthant in a bounded pentagon whose five sides lie on x1 = 0, …, x5 = 0, and on this plane the right-hand side is q·v, where q is the equation of the ellipse, positive outside, and the five numbers v_i are positive.
+
+*Then the network has at least 9 complexes, hence at least 9 reactions. It has at least 10 complexes, except perhaps for some special pentagons.* The proof is in `size-bound.pdf`, together with the exact description of the special pentagons.
+
+**Condition (H) is an assumption.** It holds for Example B, for the 23-reaction variant and for the 12-complex variant. We have not proved that it holds for every ellipse with 5 species. Without it, only the general inequality is proved.
+
+So for such networks, under (H), the minimal number of complexes is between 9 and 12. Random searches found no network with 11 complexes. This proves nothing about 9, 10 or 11.
+
 ## Why a finite check is enough
 
 On the ellipse each component of the vector field is a trigonometric polynomial of degree at most d, the degree of the network. If it vanishes at 2d + 1 distinct angles it vanishes everywhere. That is 7 angles for A and 5 for B.
@@ -91,21 +127,22 @@ On the ellipse each component of the vector field is a trigonometric polynomial 
 ## Checks
 
 - `verify1.py` (Python standard library, exact fractions) checks weak reversibility, the rank, positivity on the whole ellipse, and exact zeros at 31 rational points.
-- `verify2.py` (sympy, networkx) substitutes the parametrisation symbolically, finds the zero polynomial, and finds that the components have no common factor. At one point of the ellipse the Jacobian has rank 2 for A, and rank 4 for B and for the 23-reaction variant, so near that point the steady states form exactly this curve.
+- `verify2.py` (sympy, networkx) substitutes the parametrisation symbolically, finds the zero polynomial, and finds that the components have no common factor. At one point of the ellipse the Jacobian has rank 2 for A, and rank 4 for B, for the 23-reaction variant and for the 12-complex variant, so near that point the steady states form exactly this curve.
 - `verify3.py` (Python standard library, exact fractions) runs the existence test for the 21-reaction variant.
 
-Run them with `python verify1.py degree2.json`, and the same for `degree3.json`, `degree2-23.json` and `verify2.py`. Run `python verify3.py degree2-21.json` for the last variant.
+Run them with `python verify1.py degree2.json`, and the same for `degree3.json`, `degree2-23.json`, `degree2-12c.json` and `verify2.py`. Run `python verify3.py degree2-21.json` for the last variant.
 
 ## How they were found
 
-Fix an ellipse in the positive orthant. The condition that the vector field vanishes on it is linear in the rate constants of the complete graph on all complexes of degree at most d. A linear program gives the feasible reactions, and reactions between different strong components are removed until none is left. The result was then made sparse and exact. For Example B and the 23-reaction variant, an integer program on small groups of reactions reduced their number. For the 21-reaction variant, the ellipse was deformed together with the rate constants, so as to bring rate constants to zero one at a time.
+Fix an ellipse in the positive orthant. The condition that the vector field vanishes on it is linear in the rate constants of the complete graph on all complexes of degree at most d. A linear program gives the feasible reactions, and reactions between different strong components are removed until none is left. The result was then made sparse and exact. For Example B and the 23-reaction variant, an integer program on small groups of reactions reduced their number. For the 21-reaction variant, the ellipse was deformed together with the rate constants, so as to bring rate constants to zero one at a time. For the 12-complex variant, complexes were removed one at a time in random order, for many ellipses.
 
 ## Limits
 
 - No independent expert has checked this.
 - I found no earlier example of degree 3 or 2, and none without a common factor. The search (25 December 2026) covered arXiv, the web, and the papers that cite [1] and [2] in OpenAlex and Semantic Scholar. Most of these were checked by title, excerpt or keyword, not read in full, so an earlier example may exist.
 - The searches tried only ellipses. They found nothing of degree 3 with 2 species (5,555 ellipses), and nothing of degree 2 with 3 species (about 13,400) or 4 species (about 10,000). The searches alone do not prove impossibility. The appendix treats these cases, and leaves open 4 species without a conservation law.
-- The networks are mathematical examples. No chemical realisation is claimed, and they are not claimed to be minimal in reactions, species or size of the rate constants. No integer example with fewer than 23 reactions was found.
+- The lower bound of 9 complexes depends on condition (H), which is not proved. A short web search (27 December 2026) found no earlier bound of this kind, but one may exist. The general inequality has a short proof and may already be known.
+- The networks are mathematical examples. No chemical realisation is claimed, and they are not claimed to be minimal in reactions, complexes, species or size of the rate constants. No integer example with fewer than 23 reactions was found.
 
 ## References
 
