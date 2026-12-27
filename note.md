@@ -1,6 +1,6 @@
 # Weakly reversible networks of degree 3 and 2 with infinitely many positive steady states
 
-Cyrus White (whiteshade15). 25 December 2026. Preprint, not peer reviewed. The search, the programs and this text were produced with Claude, an AI system by Anthropic, under my direction.
+Cyrus White (whiteshade15). 25 December 2026, revised 27 December 2026. Preprint, not peer reviewed. The search, the programs and this text were produced with Claude, an AI system by Anthropic, under my direction.
 
 ## Result
 
@@ -13,7 +13,7 @@ The two examples below have degree 3 and 2, and neither has a common factor. If 
 
 **Example A (degree 3).** 3 species, 10 complexes, 20 reactions, integer rate constants from 4 to 504.
 
-**Example B (degree 2).** 5 species, 14 complexes, 25 reactions, integer rate constants up to 3,831,448,200.
+**Example B (degree 2).** 5 species, 15 complexes, 24 reactions, integer rate constants from 80 to 124,741. It replaces the example of the first version, which had 25 reactions and rate constants up to 3,831,448,200. Two variants with 23 and 21 reactions are given after it.
 
 In both cases the network is weakly reversible with a single linkage class, and the stoichiometric subspace is the whole space. So the positive orthant is one compatibility class. It contains a full ellipse of positive steady states. The components of the vector field have no common polynomial factor, so the steady states do not come from the construction used in [1].
 
@@ -53,25 +53,36 @@ Species X1 to X5. The word 00110 stands for X3 + X4. Reactions and rate constant
 
 | | | |
 |---|---|---|
-| 00110 → 00020 : 1,285,341,120 | 00200 → 10100 : 105,000 | 00200 → 00110 : 124,434,920 |
-| 00101 → 00002 : 1,542,436,000 | 00020 → 02000 : 82,798,100 | 01100 → 01000 : 215,998,800 |
-| 00101 → 00100 : 1,543,276,000 | 11000 → 20000 : 1,169,779,800 | 10010 → 00000 : 1,336,995,600 |
-| 00000 → 01000 : 34,523,202 | 00020 → 00000 : 753,407,900 | 10100 → 20000 : 668,497,800 |
-| 00002 → 11000 : 210,000 | 00100 → 00200 : 3,831,448,200 | 20000 → 00002 : 387,450 |
-| 02000 → 00020 : 688,210,075 | 00110 → 01100 : 420,000 | 11000 → 00002 : 144,900 |
-| 00000 → 10010 : 53,550 | 02000 → 00101 : 144,900 | 01000 → 02000 : 2,505,235,600 |
-| 01100 → 00110 : 166,016,200 | 20000 → 00000 : 247,210,875 |  |
-| 20000 → 00110 : 3,167,100 | 00020 → 00200 : 678,960 |  |
+| 00000 → 00010 : 252 | 00001 → 00002 : 13,264 | 00002 → 00001 : 4,658 |
+| 00002 → 01010 : 84 | 00010 → 01010 : 1,260 | 00020 → 00101 : 1,890 |
+| 00100 → 00200 : 124,741 | 00101 → 00000 : 2,728 | 00101 → 00001 : 42,976 |
+| 00200 → 00020 : 728 | 00200 → 10000 : 10,411 | 00200 → 10001 : 80 |
+| 00200 → 10100 : 99 | 01000 → 02000 : 46,788 | 01010 → 00010 : 110,376 |
+| 01010 → 01000 : 5,712 | 02000 → 00001 : 360 | 02000 → 20000 : 31,770 |
+| 10000 → 00000 : 27,912 | 10001 → 20000 : 2,448 | 10100 → 00020 : 224 |
+| 10100 → 20000 : 22,628 | 20000 → 00100 : 105 | 20000 → 02000 : 4,578 |
 
 Steady states, for every angle θ, with C = cos θ and S = sin θ:
 
-- x1 = 1 − 2C/5
-- x2 = 1 + 2C/5
-- x3 = 1 − C/5 + 2S/5
-- x4 = 1 + 2C/5 + S/5
-- x5 = 1 − C/5 − S/5
+- x1 = 1 − 3C/4 − S/4
+- x2 = 1/2 − C/4 − S/4
+- x3 = 1/2 − C/4 + S/4
+- x4 = 1/3 + S/6
+- x5 = 2 + C/2
 
 All five stay positive.
+
+## Variants with fewer reactions
+
+**23 reactions, integer rate constants.** 5 species, 17 complexes, rate constants up to 1,103,549,236. The network is in `degree2-23.json` and passes the same exact checks as Example B. Its steady states are x1 = 5 − 3C − S, x2 = 1/2 − 3C/10 + S/10, x3 = 2 − 2C/5 − 4S/5, x4 = 1 + 2S/5, x5 = 1/2 + C/10 + S/10.
+
+**21 reactions, real rate constants.** 5 species, 19 complexes. *This is the most fragile result of the note.* The rate constants and the ellipse are not known in closed form. The file `degree2-21.json` gives them to within 10⁻²⁴, and only the existence of an exact solution near these numbers is proved, by computer, as follows.
+
+There are 21 rate constants and 10 coefficients of the ellipse x_i = 1 + a_i C + b_i S. The condition f = 0 on the ellipse is a system of 25 polynomial equations g = 0. Fix 6 of the 31 numbers. Let z be the given value of the 25 others, B the box of radius 10⁻²⁴ around z, and R an approximate inverse of the Jacobian of g at z. Interval arithmetic with exact rational bounds shows that z − R g(z) + (I − R·J)(B − z) lies in the interior of B, where J contains the Jacobian of g at every point of B. This is the test of Krawczyk [6]. By the mean value theorem, the map w ↦ w − R g(w) then sends B into itself, so by Brouwer's theorem it has a fixed point w in B, with R g(w) = 0. The strict inclusion also makes R invertible, so g(w) = 0. All rate constants and all coordinates are positive in the whole box.
+
+This proof depends on the correctness of the interval program `verify3.py`. A second program, written separately with another library, gave the same answer, but both were written with the same AI system. We do not know whether these 21 reactions admit integer rate constants.
+
+The 21-reaction network has no common factor either, if the appendix is correct. The five components are linearly independent and have degree at most 2, so a common factor would have degree 1, say f_i = g l_i with independent affine functions l_i. If the hyperplane g = 0 meets the positive orthant, the steady states are not compact, against step (c) of the appendix. If not, the steady states in the orthant are common zeros of the l_i, so there is at most one, against the ellipse.
 
 ## Why a finite check is enough
 
@@ -80,20 +91,21 @@ On the ellipse each component of the vector field is a trigonometric polynomial 
 ## Checks
 
 - `verify1.py` (Python standard library, exact fractions) checks weak reversibility, the rank, positivity on the whole ellipse, and exact zeros at 31 rational points.
-- `verify2.py` (sympy, networkx) substitutes the parametrisation symbolically, finds the zero polynomial, and finds that the components have no common factor. At one point of the ellipse the Jacobian has rank 2 for A and 4 for B, so near that point the steady states form exactly this curve.
+- `verify2.py` (sympy, networkx) substitutes the parametrisation symbolically, finds the zero polynomial, and finds that the components have no common factor. At one point of the ellipse the Jacobian has rank 2 for A, and rank 4 for B and for the 23-reaction variant, so near that point the steady states form exactly this curve.
+- `verify3.py` (Python standard library, exact fractions) runs the existence test for the 21-reaction variant.
 
-Run them with `python verify1.py degree2.json`, and the same for the other file and program.
+Run them with `python verify1.py degree2.json`, and the same for `degree3.json`, `degree2-23.json` and `verify2.py`. Run `python verify3.py degree2-21.json` for the last variant.
 
 ## How they were found
 
-Fix an ellipse in the positive orthant. The condition that the vector field vanishes on it is linear in the rate constants of the complete graph on all complexes of degree at most d. A linear program gives the feasible reactions, and reactions between different strong components are removed until none is left. The result was then made sparse and exact.
+Fix an ellipse in the positive orthant. The condition that the vector field vanishes on it is linear in the rate constants of the complete graph on all complexes of degree at most d. A linear program gives the feasible reactions, and reactions between different strong components are removed until none is left. The result was then made sparse and exact. For Example B and the 23-reaction variant, an integer program on small groups of reactions reduced their number. For the 21-reaction variant, the ellipse was deformed together with the rate constants, so as to bring rate constants to zero one at a time.
 
 ## Limits
 
 - No independent expert has checked this.
 - I found no earlier example of degree 3 or 2, and none without a common factor. The search (25 December 2026) covered arXiv, the web, and the papers that cite [1] and [2] in OpenAlex and Semantic Scholar. Most of these were checked by title, excerpt or keyword, not read in full, so an earlier example may exist.
-- The searches tried only ellipses. They found nothing of degree 3 with 2 species (5,555 ellipses), and nothing of degree 2 with 3 species (about 13,400) or 4 species (about 10,000). This does not prove impossibility.
-- The networks are mathematical examples. No chemical realisation is claimed, and they are not claimed to be minimal in reactions or species.
+- The searches tried only ellipses. They found nothing of degree 3 with 2 species (5,555 ellipses), and nothing of degree 2 with 3 species (about 13,400) or 4 species (about 10,000). The searches alone do not prove impossibility. The appendix treats these cases, and leaves open 4 species without a conservation law.
+- The networks are mathematical examples. No chemical realisation is claimed, and they are not claimed to be minimal in reactions, species or size of the rate constants. No integer example with fewer than 23 reactions was found.
 
 ## References
 
@@ -102,3 +114,4 @@ Fix an ellipse in the positive orthant. The condition that the vector field vani
 3. E. Feliu, O. Henriksson, B. Pascual-Escudero. The generic geometry of steady state varieties. arXiv:2412.17798.
 4. C. Xu. First-order endotactic reaction networks. J. Math. Biol., 2026. arXiv:2409.01598.
 5. T. Plesa, R. Erban, A. Gasull, G. Craciun. From algebraic curves to chemical limit cycles. arXiv:2611.40065, 2026.
+6. R. Krawczyk. Newton-Algorithmen zur Bestimmung von Nullstellen mit Fehlerschranken. Computing 4, 187–201, 1969.
