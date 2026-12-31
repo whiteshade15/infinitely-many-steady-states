@@ -25,6 +25,7 @@ The case of 4 species at degree 2 without a conservation law remains **open**. P
 
 ## Files
 
+- `steady-states-degree-two.pdf`: short article for specialists, 31 December 2026 (start here).
 - `note.pdf`, `note.md`: the note.
 - `appendix.pdf`, `appendix.md`: the appendix on small numbers of species.
 - `size-bound.pdf`, `size-bound.md`: proof of the lower bound.
@@ -43,6 +44,10 @@ Example B was replaced by a network with fewer reactions and much smaller rate c
 A later revision on the same day added the 12-complex variant and the conditional lower bound (`degree2-12c.json`, `size-bound.md`, `size-bound.pdf`). The other networks did not change.
 
 A third revision corrects the lower bound. Condition (H) of the previous version, taken literally, fails for some networks. A slightly weaker condition is now proved to hold always, and the bound of 9 complexes no longer needs an assumption (`note.md`, `size-bound.md` and their PDF files). The networks and the programs did not change.
+
+## Changes on 31 December 2026
+
+The short article was added. It also reports one further isolated positive steady state, off the ellipse, for each of Examples A and B, found numerically. The networks and the programs did not change.
 
 ## Limits
 
